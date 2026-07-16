@@ -1,0 +1,49 @@
+<Window x:Class="EngineeringTool.SampleApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Engineering File Tool" Height="370" Width="680"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" FontSize="22" FontWeight="SemiBold"
+                   Text="Engineering File Tool" Margin="0,0,0,20" />
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Output file" />
+            <TextBox x:Name="OutputPathTextBox" Grid.Column="1" Height="30"
+                     AutomationProperties.AutomationId="OutputPath"
+                     AutomationProperties.Name="Output file path" />
+        </Grid>
+        <Grid Grid.Row="2" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" VerticalAlignment="Top" Text="File content" />
+            <TextBox x:Name="FileContentTextBox" Grid.Column="1" Height="90"
+                     AcceptsReturn="True" TextWrapping="Wrap"
+                     AutomationProperties.AutomationId="FileContent"
+                     AutomationProperties.Name="Engineering file content" />
+        </Grid>
+        <Button x:Name="GenerateButton" Grid.Row="3" Width="150" Height="36"
+                HorizontalAlignment="Right" Content="Generate file"
+                Click="GenerateButton_Click"
+                AutomationProperties.AutomationId="GenerateFile"
+                AutomationProperties.Name="Generate engineering file" />
+        <Border Grid.Row="4" Background="#F1F5F9" CornerRadius="4" Margin="0,18,0,0" Padding="12">
+            <TextBlock x:Name="StatusTextBlock" Text="Ready" TextWrapping="Wrap"
+                       AutomationProperties.AutomationId="StatusText"
+                       AutomationProperties.Name="Operation status" />
+        </Border>
+    </Grid>
+</Window>
+

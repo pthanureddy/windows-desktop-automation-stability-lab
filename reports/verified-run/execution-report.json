@@ -1,0 +1,58 @@
+{
+  "ScenarioName": "Stable engineering file generation",
+  "StartedAtUtc": "2026-07-16T21:40:02.9952204+00:00",
+  "FinishedAtUtc": "2026-07-16T21:40:03.0112978+00:00",
+  "Passed": true,
+  "Steps": [
+    {
+      "Name": "Set output path",
+      "Kind": "SetText",
+      "Target": "OutputPath",
+      "Passed": true,
+      "Attempts": 1,
+      "FailureCategory": "None",
+      "ErrorMessage": "",
+      "DurationMilliseconds": 0
+    },
+    {
+      "Name": "Set file content",
+      "Kind": "SetText",
+      "Target": "FileContent",
+      "Passed": true,
+      "Attempts": 1,
+      "FailureCategory": "None",
+      "ErrorMessage": "",
+      "DurationMilliseconds": 0
+    },
+    {
+      "Name": "Generate file",
+      "Kind": "Click",
+      "Target": "GenerateFile",
+      "Passed": true,
+      "Attempts": 1,
+      "FailureCategory": "None",
+      "ErrorMessage": "",
+      "DurationMilliseconds": 1
+    },
+    {
+      "Name": "Verify status",
+      "Kind": "AssertText",
+      "Target": "StatusText",
+      "Passed": true,
+      "Attempts": 1,
+      "FailureCategory": "None",
+      "ErrorMessage": "",
+      "DurationMilliseconds": 0
+    },
+    {
+      "Name": "Verify output artifact",
+      "Kind": "VerifyFile",
+      "Target": "reports/verified-run\\engineering-output.txt",
+      "Passed": true,
+      "Attempts": 1,
+      "FailureCategory": "None",
+      "ErrorMessage": "",
+      "DurationMilliseconds": 11
+    }
+  ]
+}

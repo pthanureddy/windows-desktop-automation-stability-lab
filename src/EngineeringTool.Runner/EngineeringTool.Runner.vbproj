@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>EngineeringTool.Runner</RootNamespace>
+    <OptionStrict>On</OptionStrict>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EngineeringTool.Automation\EngineeringTool.Automation.vbproj" />
+  </ItemGroup>
+</Project>
+

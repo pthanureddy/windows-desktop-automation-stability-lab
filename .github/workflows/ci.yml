@@ -1,0 +1,43 @@
+name: Windows automation quality gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-report:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore WindowsDesktopAutomationStabilityLab.sln
+
+      - name: Build
+        run: dotnet build WindowsDesktopAutomationStabilityLab.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test WindowsDesktopAutomationStabilityLab.sln --configuration Release --no-build --logger "trx;LogFileName=automation-tests.trx"
+
+      - name: Run deterministic engineering-tool scenario
+        run: dotnet run --project src/EngineeringTool.Runner/EngineeringTool.Runner.vbproj --configuration Release --no-build -- examples/stable-file-generation.json artifacts
+
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: automation-diagnostics
+          path: |
+            artifacts/
+            **/TestResults/*.trx
+

@@ -1,0 +1,37 @@
+{
+  "name": "Stable engineering file generation",
+  "maxAttempts": 2,
+  "commands": [
+    {
+      "name": "Set output path",
+      "kind": "SetText",
+      "target": "OutputPath",
+      "value": "${OUTPUT_DIR}\\engineering-output.txt"
+    },
+    {
+      "name": "Set file content",
+      "kind": "SetText",
+      "target": "FileContent",
+      "value": "channel=process-control\nstate=validated"
+    },
+    {
+      "name": "Generate file",
+      "kind": "Click",
+      "target": "GenerateFile",
+      "value": ""
+    },
+    {
+      "name": "Verify status",
+      "kind": "AssertText",
+      "target": "StatusText",
+      "value": "File created: ${OUTPUT_DIR}\\engineering-output.txt"
+    },
+    {
+      "name": "Verify output artifact",
+      "kind": "VerifyFile",
+      "target": "${OUTPUT_DIR}\\engineering-output.txt",
+      "value": "channel=process-control\nstate=validated"
+    }
+  ]
+}
+
